@@ -129,7 +129,7 @@ Everything you need to display is contained in the `@page` variable. Here is wha
 <%= image_tag @page.content(:thumbnail).try(:file_url) %>
 ```
 
-This should render all the components you added with the title of the page. Eache custom part is included in `@page.content`. You can also access the page URL with the following line:
+This should render all the components you added with the title of the page. Each custom part is included in `@page.content`. You can also access the page URL with the following line:
 
 ```
 <%= link_to @page.title, @page.materialized_path %>
