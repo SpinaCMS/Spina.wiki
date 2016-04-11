@@ -1,6 +1,8 @@
-*Plugins are a work in progress in the [plugins branch](https://github.com/denkGroot/Spina/tree/refactoring). Suggestions are welcome*!
+*Plugins are a work in progress. Suggestions are welcome*!
 
 Plugins allow you to share and reuse common features. In this guide we're going to create a plugin called 'events'. 
+
+[Final example app](https://github.com/harmdewit/spina-events-example)
 
 ## Generate the plugin
 
@@ -39,7 +41,7 @@ Spina needs to know about our plugin. Add this initializer code to the engine:
 module Events
   class Engine < ::Rails::Engine
 
-    initializer 'spina.plugin.register.events' do
+    initializer 'spina.plugin.register.events', before: :load_config_initializers do
       ::Spina::Plugin.register do |plugin|
         plugin.name       = 'Events'
         plugin.namespace  = 'events'
@@ -230,6 +232,7 @@ Add the following views:
 
 Next we want to add links to our new resource. Spina provides 'hooks' to add your own views to existing layouts. During the rendering of a layout, Spina will search for a view with a specific name in the hooks directory. If such a view exists, then Spina will render the view. At the moment 2 hooks available:
 
+`[plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_primary_navigation.html.haml`
 - `[plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_website_secondary_navigation.html.haml`
 - `[plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_settings_secondary_navigation.html`
 
