@@ -1,6 +1,6 @@
 Plugins allow you to share and reuse common features. In this guide we're going to create a plugin called 'events'. 
 
-Plugins are a work in progress in the 'refactoring' branch, suggestions for changes are welcome.
+Plugins are a work in progress, suggestions for changes are welcome.
 
 ## Generate the plugin
 
@@ -81,7 +81,7 @@ Notice that you have to change `Events::Engine.routes.draw` to `Spina::Engine.ro
 Create the events controller:
 
 ```ruby
-# /app/controllers/spina/admin/events_controller.rb
+# /vendor/plugins/events/app/controllers/spina/admin/events_controller.rb
 module Spina
   module Admin
     class EventsController < AdminController
@@ -188,7 +188,7 @@ Add the following views:
   - content_for :notification_alert do
     = error_explanation!(@event)
 
-  #page_content.tab-content.active
+  #page_content
     .table-container
       %table.table.table-form
         %tr
@@ -226,9 +226,14 @@ Add the following views:
 = render 'form'
 ```
 
-##### Add Navigation to Menu
+#### Menu Navigation
 
-Next we want to add a link to these actions inside the 'Your website' menu. For this reason Spina provides hooks to add your own navigation to existing menus. Create the following view:
+Next we want to add links to our new resource. Spina provides 'hooks' to add your own views to existing layouts. During the rendering of a layout, Spina will search for a view with a specific name in the hooks directory. If such a view exists, then Spina will render the view. At the moment 2 hooks available:
+
+- `[plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_website_secondary_navigation.html.haml`
+- `[plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_settings_secondary_navigation.html`
+
+For this example we're going to add links to the 'Your website' menu by creating the following view:
 
 ```haml
 -# vendor/plugins/events/app/views/spina/admin/hooks/events/_website_secondary_navigation.html.haml
@@ -238,14 +243,7 @@ Next we want to add a link to these actions inside the 'Your website' menu. For 
     %small Here's where you can manage events
 ```
 
-The location of this view is important. Spina will render views that are located in this 'hooks' directory (`spina/admin/hooks/[plugin-name]`). The view must have any of the following names:
-
-- `_website_secondary_navigation.html`
-- `_settings_secondary_navigation.html`
-
-If a plugin is active and has the correct name, then spina will automatically render the view.
-
-The result will look like this:
+The final result will look like this:
 
 ![Spina admin events](https://cloud.githubusercontent.com/assets/423118/14425655/25fb2886-ffe9-11e5-9663-e8cdbfcde6fe.png)
 
@@ -271,7 +269,7 @@ Now you will be able to install the gem with `bundle install`, copy and install 
 
 ```bash
 bundle install
-rake railties:install:migrations
+rake events_engine:install:migrations
 rake db:migrate
 touch tmp/restart.txt
 ```
