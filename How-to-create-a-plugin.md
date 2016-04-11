@@ -247,7 +247,7 @@ If a plugin is active and has the correct name, then spina will automatically re
 
 The result will look like this:
 
-![Spina admin events](https://cloud.githubusercontent.com/assets/423118/14425655/25fb2886-ffe9-11e5-9663-e8cdbfcde6fe.png))
+![Spina admin events](https://cloud.githubusercontent.com/assets/423118/14425655/25fb2886-ffe9-11e5-9663-e8cdbfcde6fe.png)
 
 ## Hook Into the Application
 
