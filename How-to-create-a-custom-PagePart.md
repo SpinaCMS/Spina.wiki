@@ -34,7 +34,7 @@ class CreateSpinaScore < ActiveRecord::Migration
 end
 ```
 
-Add validations to the model:
+Update the model:
 
 ```ruby
 # /app/models/spina/score.rb
@@ -46,6 +46,10 @@ module Spina
     has_many :structure_parts, as: :structure_partable
 
     validates :score, presence: true
+    
+    def content
+	    score
+    end
 
   end
 end
