@@ -1,6 +1,6 @@
-Plugins allow you to share and reuse common features. In this guide we're going to create a plugin called 'events'. 
+*Plugins are a work in progress in the [plugins branch](https://github.com/denkGroot/Spina/tree/refactoring). Suggestions are welcome*!
 
-Plugins are a work in progress, suggestions for changes are welcome.
+Plugins allow you to share and reuse common features. In this guide we're going to create a plugin called 'events'. 
 
 ## Generate the plugin
 
@@ -52,7 +52,7 @@ end
 
 ## Creating the Event resource
 
-#### Model
+##### Model
 
 First generate the model events inside the engine. Go to the plugin directory and run the generator:
 
@@ -61,7 +61,7 @@ cd vendor/plugins/events
 rails g model spina/event title:string description:text date:datetime 
 ```
 
-#### Routes
+##### Routes
 
 We want to be able to manage our new resource inside the Spina admin. Add the following routes:
 
@@ -76,7 +76,7 @@ end
 
 Notice that you have to change `Events::Engine.routes.draw` to `Spina::Engine.routes.draw`. This will add the routes to the existing Spina engine instead of the rails app.
 
-#### Controller
+##### Controller
 
 Create the events controller:
 
@@ -147,7 +147,7 @@ module Spina
 end
 ```
 
-#### Views
+##### Views
 
 Add the following views:
 
@@ -226,7 +226,7 @@ Add the following views:
 = render 'form'
 ```
 
-#### Menu Navigation
+##### Menu Navigation
 
 Next we want to add links to our new resource. Spina provides 'hooks' to add your own views to existing layouts. During the rendering of a layout, Spina will search for a view with a specific name in the hooks directory. If such a view exists, then Spina will render the view. At the moment 2 hooks available:
 
@@ -260,7 +260,6 @@ Add the plugin to your current theme, for example the default theme:
 ```ruby
 # /config/initializers/themes/default.rb
 ::Spina::Theme.register do |theme|
-...
 theme.plugins = ['events']
 end
 ```
