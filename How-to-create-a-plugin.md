@@ -230,11 +230,11 @@ Add the following views:
 
 ##### Menu Navigation
 
-Next we want to add links to our new resource. Spina provides 'hooks' to add your own views to existing layouts. During the rendering of a layout, Spina will search for a view with a specific name in the hooks directory. If such a view exists, then Spina will render the view. At the moment 2 hooks available:
+Next we want to add links to our new resource. Spina provides 'hooks' to add your own views to existing layouts. During the rendering of a layout, Spina will search for a view with a specific name in the hooks directory. If such a view exists, then Spina will render the view. For now the following hooks are available:
 
-`[plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_primary_navigation.html.haml`
-- `[plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_website_secondary_navigation.html.haml`
-- `[plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_settings_secondary_navigation.html`
+- [plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_primary_navigation.html.haml
+- [plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_website_secondary_navigation.html.haml
+- [plugin-root]/app/views/spina/admin/hooks/[plugin-name]/_settings_secondary_navigation.html
 
 For this example we're going to add links to the 'Your website' menu by creating the following view:
 
