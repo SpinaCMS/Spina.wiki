@@ -1,6 +1,6 @@
 Plugins allow you to share and reuse common features. In this guide we're going to create a plugin called 'events'. 
 
-Plugins are a work in progress, suggestions for changes are welcome.
+Plugins are a work in progress in the 'refactoring' branch, suggestions for changes are welcome.
 
 ## Generate the plugin
 
