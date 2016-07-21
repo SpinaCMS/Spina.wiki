@@ -64,7 +64,7 @@ Next we're going to add the views that will be used for the page forms:
 .horizontal-form-label
   = f.object.title
 .horizontal-form-content
-  = f.fields_for :page_partable, f.object.page_partable do |ff|
+  = f.fields_for :structure_partable, f.object.structure_partable do |ff|
     .select-dropdown
       = ff.select :score, ((0..5))
 ```
