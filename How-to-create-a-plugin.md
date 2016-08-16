@@ -27,31 +27,12 @@ Gem::Specification.new do |s|
   s.files = Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.rdoc"]
   s.test_files = Dir["test/**/*"]
 
-  s.add_dependency "rails", "~> 4.2.6"
-  s.add_dependency "spina", "~> 1.0.0"
+  s.add_dependency "rails", "~> 5.0.0"
+  s.add_dependency "spina", "~> 0.10.0"
 
   s.add_development_dependency "sqlite3"
 end
 ```
-
-Spina needs to know about our plugin. Add this initializer code to the engine:
-
-```ruby
-# /vendor/plugins/events/lib/events/engine.rb
-module Events
-  class Engine < ::Rails::Engine
-
-    initializer 'spina.plugin.register.events', before: :load_config_initializers do
-      ::Spina::Plugin.register do |plugin|
-        plugin.name       = 'Events'
-        plugin.namespace  = 'events'
-      end
-    end
-
-  end
-end
-```
-
 ## Creating the Event resource
 
 ##### Model
@@ -91,7 +72,7 @@ module Spina
       before_action :set_breadcrumb
       before_action :set_event, only: [:edit, :update, :destroy]
 
-      layout 'spina/admin/website'
+      layout 'spina/admin/admin'
 
       def index
         @events = Event.all
@@ -243,7 +224,6 @@ For this example we're going to add links to the 'Your website' menu by creating
 %li{ class: ('active' if current_admin_path.start_with?('/events')) }
   = link_to spina.admin_events_path do
     = plugin.name
-    %small Here's where you can manage events
 ```
 
 The final result will look like this:
@@ -256,15 +236,6 @@ Add the gem to the Gemfile to your main rails app:
 
 ```
 gem 'events', path: 'vendor/plugins'
-```
-
-Add the plugin to your current theme, for example the default theme:
-
-```ruby
-# /config/initializers/themes/default.rb
-::Spina::Theme.register do |theme|
-theme.plugins = ['events']
-end
 ```
 
 Now you will be able to install the gem with `bundle install`, copy and install the migrations and restart your server.
