@@ -33,6 +33,22 @@ Gem::Specification.new do |s|
   s.add_development_dependency "sqlite3"
 end
 ```
+In order to register the plugin on Spina configuration, update the `vendor/plugins/events/lib/events/engine.rb` with the following lines:
+```ruby
+module Events
+  class Engine < ::Rails::Engine
+
+    initializer 'spina.plugin.register.events', before: :load_config_initializers do
+      ::Spina::Plugin.register do |plugin|
+        plugin.name       = 'Events'
+        plugin.namespace  = 'events'
+      end
+    end
+
+  end
+end
+```
+
 ## Creating the Event resource
 
 ##### Model
