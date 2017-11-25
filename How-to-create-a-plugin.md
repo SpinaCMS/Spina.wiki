@@ -27,14 +27,16 @@ Gem::Specification.new do |s|
   s.files = Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.rdoc"]
   s.test_files = Dir["test/**/*"]
 
-  s.add_dependency "rails", "~> 5.0.0"
-  s.add_dependency "spina", "~> 0.10.0"
+  s.add_dependency "rails"
+  s.add_dependency "spina"
 
   s.add_development_dependency "sqlite3"
 end
 ```
 In order to register the plugin on Spina configuration, update the `vendor/plugins/events/lib/events/engine.rb` with the following lines:
 ```ruby
+require 'spina'
+
 module Events
   class Engine < ::Rails::Engine
 
