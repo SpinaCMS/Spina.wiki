@@ -3,8 +3,8 @@ As explained in the [Readme](https://github.com/denkGroot/Spina#page-parts) `pag
 ```ruby
 Spina::Line
 Spina::Text
-Spina::Photo
-Spina::PhotoCollection
+Spina::Image
+Spina::ImageCollection
 Spina::Color
 Spina::Structure
 ```
