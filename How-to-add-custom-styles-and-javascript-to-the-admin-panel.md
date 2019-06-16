@@ -28,7 +28,7 @@ and so on with the remaining relative js files.
 Finally, place assets in the same admin js/scss folder and include your new stylesheet or js file into the manifest like normal.
 
 **application.sass**
-```
+```sass
 @import spina
 @import my-new-stylesheet
 .infinite-scroll
@@ -36,7 +36,7 @@ Finally, place assets in the same admin js/scss folder and include your new styl
 ```
 
 **application.js**
-```
+```javascript
 //= require jquery
 //= require jquery_ujs
 //= require turbolinks
