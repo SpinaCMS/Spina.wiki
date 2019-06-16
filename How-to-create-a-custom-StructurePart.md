@@ -48,7 +48,7 @@ module Spina
     validates :score, presence: true
     
     def content
-	    score
+      score
     end
 
   end
