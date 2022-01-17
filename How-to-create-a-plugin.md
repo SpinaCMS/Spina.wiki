@@ -264,3 +264,6 @@ rake events_engine:install:migrations
 rake db:migrate
 touch tmp/restart.txt
 ```
+
+and add the plugin to your themes/default.rb file
+````   theme.plugins = ['events'] ````
