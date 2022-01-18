@@ -42,7 +42,7 @@ module Events
 
     initializer 'spina.plugin.register.events', before: :load_config_initializers do
       ::Spina::Plugin.register do |plugin|
-        plugin.name       = 'Events'
+        plugin.name       = 'events'
         plugin.namespace  = 'events'
       end
     end
