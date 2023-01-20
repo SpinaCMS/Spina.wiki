@@ -90,6 +90,8 @@ module Spina
       before_action :set_breadcrumb
       before_action :set_event, only: [:edit, :update, :destroy]
 
+      admin_section :events
+
       layout 'spina/admin/admin'
 
       def index
